@@ -419,12 +419,13 @@ main { padding-block: 120px 200px; }
 .grad { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; border-radius: 12px; background: var(--grad); box-shadow: inset 0 0 0 1px rgb(6 7 9 / .08); cursor: pointer; touch-action: pan-y; }
 .grad::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 36px; border: 3px solid var(--page); border-radius: 9px; background: var(--c, transparent); box-shadow: 0 0 0 1px rgb(6 7 9 / .18), 0 2px 8px rgb(6 7 9 / .3); }
 .grad::-moz-range-thumb { width: 16px; height: 30px; border: 3px solid var(--page); border-radius: 9px; background: var(--c, transparent); box-shadow: 0 0 0 1px rgb(6 7 9 / .18), 0 2px 8px rgb(6 7 9 / .3); }
-.picker-row { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
-.dot { position: relative; width: 36px; height: 40px; }
-.dot::before { content: ""; position: absolute; inset: 6px 4px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(6 7 9 / .12); outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--t-quick) var(--ease-leave); }
+/* fixed columns: the code is wider for some colors and must not push the dots */
+.picker-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 88px; align-items: center; margin-top: 8px; }
+.dot { position: relative; height: 40px; }
+.dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(6 7 9 / .12); outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--t-quick) var(--ease-leave); }
 .dot:hover::before { outline-color: var(--line); }
 .dot.is-now::before { outline-color: var(--ink); }
-.picker-hex { margin-left: auto; min-height: 40px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.picker-hex { min-height: 40px; padding: 0; text-align: center; white-space: nowrap; border-radius: 999px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .picker-hex:hover { background: var(--panel); }
 
 /* ---------- smaller screens ---------- */
