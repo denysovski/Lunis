@@ -1,0 +1,8 @@
+# Brand Guidelines Template
+
+> An empty brand guidelines website. Add your logo, colors and type and get an interactive handbook.
+
+This is an empty template. The logo, the colors and the texts are there to be replaced.
+
+- [Handbook as text](https://denysovski.github.io/Lunis/reusable-template/files/brand-handbook.md)
+- [Design tokens](https://denysovski.github.io/Lunis/reusable-template/files/brand-tokens.json)

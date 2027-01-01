@@ -1,0 +1,85 @@
+{
+  "color": {
+    "accent": {
+      "$type": "color",
+      "$value": "#4A4F57",
+      "$description": "Marks the action"
+    },
+    "black": {
+      "$type": "color",
+      "$value": "#0C0D0F",
+      "$description": "Text and dark background"
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#F4F5F6",
+      "$description": "Light background"
+    },
+    "light": {
+      "$type": "color",
+      "$value": "#D3D6DA",
+      "$description": "Second accent"
+    },
+    "deep": {
+      "$type": "color",
+      "$value": "#2B2E33",
+      "$description": "Shadow"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#17191C",
+      "$description": "Dark panels"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#33373D",
+      "$description": "Borders"
+    },
+    "grey": {
+      "$type": "color",
+      "$value": "#6B7078",
+      "$description": "Quiet text on white"
+    },
+    "silver": {
+      "$type": "color",
+      "$value": "#A3A8AF",
+      "$description": "Quiet text on black"
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "$value": "Host Grotesk"
+    }
+  },
+  "size": {
+    "display": {
+      "$type": "dimension",
+      "$value": "118px"
+    },
+    "title": {
+      "$type": "dimension",
+      "$value": "72px"
+    },
+    "heading": {
+      "$type": "dimension",
+      "$value": "56px"
+    },
+    "subheading": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "text": {
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "small-text": {
+      "$type": "dimension",
+      "$value": "17px"
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": "14px"
+    }
+  }
+}

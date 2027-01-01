@@ -1,0 +1,21 @@
+/* Brand 1.0 */
+:root {
+  --brand-accent: #4A4F57;
+  --brand-black: #0C0D0F;
+  --brand-white: #F4F5F6;
+  --brand-light: #D3D6DA;
+  --brand-deep: #2B2E33;
+  --brand-surface: #17191C;
+  --brand-line: #33373D;
+  --brand-grey: #6B7078;
+  --brand-silver: #A3A8AF;
+  --brand-gradient: linear-gradient(90deg, #F4F5F6, #D3D6DA, #4A4F57, #0C0D0F);
+  --brand-font: "Host Grotesk", system-ui, sans-serif;
+  --brand-display: 118px;
+  --brand-title: 72px;
+  --brand-heading: 56px;
+  --brand-subheading: 32px;
+  --brand-text: 20px;
+  --brand-small-text: 17px;
+  --brand-label: 14px;
+}

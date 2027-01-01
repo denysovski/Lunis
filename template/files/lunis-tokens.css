@@ -1,0 +1,21 @@
+/* Lunis 1.0 */
+:root {
+  --lunis-blue: #1667FF;
+  --lunis-black: #060709;
+  --lunis-white: #F1F4F8;
+  --lunis-light-blue: #A5CCFF;
+  --lunis-deep-blue: #0A2A78;
+  --lunis-graphite: #101216;
+  --lunis-steel: #262A32;
+  --lunis-grey: #6F7682;
+  --lunis-silver: #9BA2AE;
+  --lunis-gradient: linear-gradient(90deg, #F1F4F8, #A5CCFF, #1667FF, #060709);
+  --lunis-font: "Host Grotesk", system-ui, sans-serif;
+  --lunis-display: 118px;
+  --lunis-title: 72px;
+  --lunis-heading: 56px;
+  --lunis-subheading: 32px;
+  --lunis-text: 20px;
+  --lunis-small-text: 17px;
+  --lunis-label: 14px;
+}

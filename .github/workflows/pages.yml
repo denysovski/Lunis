@@ -1,0 +1,47 @@
+name: Publish the handbook
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build both handbooks
+        run: |
+          (cd template && node build.mjs)
+          (cd reusable-template && node build.mjs)
+      - name: Stop if a built file was not committed
+        run: git diff --exit-code
+      - name: Put the site together
+        run: |
+          mkdir _site
+          cp -r template/. _site/
+          cp -r reusable-template _site/reusable-template
+          find _site -name '*.mjs' -delete
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

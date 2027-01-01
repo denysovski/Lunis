@@ -1,0 +1,85 @@
+{
+  "color": {
+    "blue": {
+      "$type": "color",
+      "$value": "#1667FF",
+      "$description": "Accent, marks the action"
+    },
+    "black": {
+      "$type": "color",
+      "$value": "#060709",
+      "$description": "Background and text"
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#F1F4F8",
+      "$description": "Text and background"
+    },
+    "light-blue": {
+      "$type": "color",
+      "$value": "#A5CCFF",
+      "$description": "The light itself"
+    },
+    "deep-blue": {
+      "$type": "color",
+      "$value": "#0A2A78",
+      "$description": "Shadow of the light"
+    },
+    "graphite": {
+      "$type": "color",
+      "$value": "#101216",
+      "$description": "Second background"
+    },
+    "steel": {
+      "$type": "color",
+      "$value": "#262A32",
+      "$description": "Lines and borders"
+    },
+    "grey": {
+      "$type": "color",
+      "$value": "#6F7682",
+      "$description": "Quiet text on white"
+    },
+    "silver": {
+      "$type": "color",
+      "$value": "#9BA2AE",
+      "$description": "Quiet text on black"
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "$value": "Host Grotesk"
+    }
+  },
+  "size": {
+    "display": {
+      "$type": "dimension",
+      "$value": "118px"
+    },
+    "title": {
+      "$type": "dimension",
+      "$value": "72px"
+    },
+    "heading": {
+      "$type": "dimension",
+      "$value": "56px"
+    },
+    "subheading": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "text": {
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "small-text": {
+      "$type": "dimension",
+      "$value": "17px"
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": "14px"
+    }
+  }
+}
