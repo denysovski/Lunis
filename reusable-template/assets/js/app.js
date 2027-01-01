@@ -148,8 +148,8 @@ const inkOf = (tile) => (tile?.dataset.ink === 'white' ? brand.white : brand.bla
 $$('.logo-tile').forEach((tile) => {
   const seg = $('.seg', tile), picker = $('[data-picker]', tile), grad = $('.grad', picker), hexOut = $('[data-picker-hex]', picker), dots = $$('.dot', picker), colorTab = $('[data-value="color"]', seg);
   let hex = brand.gradient[2];
-  tile.dataset.ink = 'black'; colorTab.setAttribute('aria-expanded', 'false');
-  const open = (on) => { picker.classList.toggle('is-open', on); picker.inert = !on; tile.classList.toggle('is-picking', on); colorTab.setAttribute('aria-expanded', on); };
+  tile.dataset.ink = 'black';
+  const open = (on) => { picker.classList.toggle('is-open', on); picker.inert = !on; tile.classList.toggle('is-picking', on); };
   const show = () => {
     const v = tile.dataset.version, ink = v === 'light' ? 'black' : v === 'dark' ? 'white' : bestInk(rgb(hex));
     tile.dataset.ink = ink; tile.style.setProperty('--tile-bg', hex); tile.style.setProperty('--tile-fg', ink === 'white' ? '#fff' : brand.black); tile.style.setProperty('--tile-logo', ink === 'white' ? brand.white : brand.black);
