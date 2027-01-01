@@ -55,7 +55,7 @@ export default {
   },
 
   motion: { text: 'The two parts settle on the ground, the moon rises into its place and the name follows. It plays once and then it stays still.', background: 'black' },
-  logos: { text: 'The full logo is the first choice. Use the symbol alone for icons, avatars and favicons, or where the name is already close by. Click a logo to copy it as SVG.' },
+  logos: { text: 'The full logo is the first choice. Use the symbol alone for icons, avatars and favicons, or where the name is already close by. Click a logo to copy it as an image, ready to paste.' },
   playground: { text: 'Try the logo on any brand color, on the light or on your own picture. It switches between black and white by itself, the way it should in a real layout.' },
   clearspace: { text: 'Keep at least one third of the symbol free on every side. No text, picture edge or other logo enters this area.', ratio: 1 / 3 },
   sizes: {

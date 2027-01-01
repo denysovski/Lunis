@@ -76,9 +76,10 @@ const construction = section('Construction', b.construction.text, `
 const motion = section('Motion', b.motion.text, `
 <div class="panel dark stage" data-motion-stage><div class="motion-logo">${logo()}</div><button type="button" class="chip on-dark" data-replay>${I.replay}Play again</button></div>`);
 
-const versionBar = (type) => `<div class="bar">${seg(`version-${type}`, `${type} version`, [['light', 'On light'], ['dark', 'On dark'], ['accent', 'On color']])}</div>`;
+const versionBar = (type) => `<div class="bar">${seg(`version-${type}`, `${type} version`, [['light', 'On light'], ['dark', 'On dark'], ['color', 'On color']])}</div>
+  <div class="picker" data-picker role="group" aria-label="Background color" inert><input class="grad" type="range" min="0" max="1000" value="667" aria-label="Color from the brand gradient" style="--grad:linear-gradient(90deg, ${b.gradient.join(', ')})"><div class="picker-row">${b.colors.slice(0, 5).map((c) => `<button type="button" class="dot" data-hex="${c.hex}" aria-label="${esc(c.name)}" style="--c:${c.hex}"></button>`).join('')}<button type="button" class="picker-hex" data-picker-hex aria-label="Copy this color">${b.gradient[2]}</button></div></div>`;
 const logoTile = (type, name, big) => `<div class="panel logo-tile${big ? ' wide' : ''}" data-version="light">${versionBar(type)}
-  <button type="button" class="logo-copy" data-copy-logo="${type}" aria-label="Copy the ${name.toLowerCase()} as SVG">${mark(type)}</button>
+  <button type="button" class="logo-copy" data-copy-logo="${type}" aria-label="Copy the ${name.toLowerCase()} as an image">${mark(type)}</button>
   <div class="foot"><span>${name}</span><span class="foot-actions"><button type="button" class="link" data-save-logo="${type}" data-as="svg">SVG</button><button type="button" class="link" data-save-logo="${type}" data-as="png">PNG</button></span></div></div>`;
 const logos = section('Logos', b.logos.text, `<div class="logo-grid">${logoTile('full', 'Full logo', true)}${logoTile('symbol', 'Symbol')}${logoTile('wordmark', 'Wordmark')}</div>`);
 
@@ -93,21 +94,19 @@ const playground = section('Playground', b.playground.text, `
     <div class="field"><span class="label">Logo</span>${seg('play-type', 'Logo version', [['full', 'Full'], ['symbol', 'Symbol'], ['wordmark', 'Name']])}</div>
     <div class="field"><span class="label">Logo color</span>${seg('play-ink', 'Logo color', [['auto', 'Auto'], ['white', 'White'], ['black', 'Black']])}</div>
     <div class="field"><label class="label" for="play-size">Size</label><div class="range-row"><input id="play-size" class="range" type="range" min="20" max="80" value="46"><output for="play-size" data-play-size>46%</output></div></div>
-    <p class="verdict" data-play-verdict role="status"></p>
   </div>
 </div>`);
 
 const clearspace = section('Clear space', b.clearspace.text, `
 <div class="panel stage clear-stage"><div class="bar">${seg('clear-type', 'Logo version', [['full', 'Full logo'], ['symbol', 'Symbol']])}</div>
-${['full', 'symbol'].map((t) => { const w = t === 'full' ? lockW : S, c = clear; const corner = (x, y) => `<g transform="translate(${x} ${y}) scale(${b.clearspace.ratio})">${parts}</g>`;
-  return `<svg class="clear-svg" data-clear="${t}"${t === 'full' ? '' : ' hidden'} viewBox="${-c} ${-c} ${w + 2 * c} ${S + 2 * c}" style="--w:${t === 'full' ? 860 : 300}px" role="img" aria-label="Clear space around the ${t === 'full' ? 'full logo' : 'symbol'}"><path class="zone" fill-rule="evenodd" d="M${-c} ${-c}H${w + c}V${S + c}H${-c}ZM0 0V${S}H${w}V0Z"/><g class="corners">${corner(-c, -c)}${corner(w, -c)}${corner(-c, S)}${corner(w, S)}</g><g fill="currentColor">${inner[t]}</g></svg>`; }).join('')}
+<svg class="clear-svg logo" data-clear data-type="full" viewBox="${-clear} ${-clear} ${lockW + 2 * clear} ${S + 2 * clear}" role="img" aria-label="Clear space around the logo"><path class="zone" fill-rule="evenodd" d=""/><g class="corners">${`<g data-corner>${b.symbol.parts.map((p) => `<path d="${p.d}"/>`).join('')}</g>`.repeat(4)}</g><g fill="currentColor">${inner.full}</g></svg>
 </div>`);
 
 const z = b.sizes;
 const sizes = section('Size', z.text, `
-<div class="panel size-stage" data-size-stage><div class="size-logo">${logo()}${logo('symbol')}</div></div>
+<div class="panel size-stage" data-size-stage><div class="size-logo" style="--shift:${(((lockW - S) / 2 / lockW) * 100).toFixed(2)}%">${logo()}</div></div>
 <div class="panel size-controls"><div class="bar flow"><button type="button" class="chip" data-size-to="min">Minimum</button><button type="button" class="chip" data-size-to="rec">Recommended</button><button type="button" class="chip" data-size-to="max">Maximum</button></div>
-<div class="range-row"><input class="range" type="range" min="16" max="160" value="${z.recommended}" aria-label="Logo height in pixels" data-size><output data-size-out>${z.recommended} px</output></div><p class="verdict" data-size-verdict role="status"></p></div>
+<div class="range-row"><input class="range" type="range" min="16" max="160" value="${z.recommended}" aria-label="Logo height in pixels" data-size><output data-size-out>${z.recommended} px</output></div></div>
 <div class="panel size-steps">${z.steps.map((h) => `<div class="size-step" data-h="${h}">${logo('full', `aria-hidden="true" style="height:${h}px"`)}<span>${h} px${h === z.min ? ', minimum' : h === z.recommended ? ', recommended' : ''}</span></div>`).join('')}</div>`);
 
 const logoColors = section('Logo colors', b.logoColors.text, `
@@ -244,7 +243,7 @@ const chapters = [
 const nav = [['introduction', 'Introduction'], ...chapters.map(([id, n]) => [id, n])];
 const ct = b.contact;
 const ext = (href, body) => `<a href="${href}" target="_blank" rel="noopener">${body}</a>`;
-const data = { name: b.name, slug, black, white, colors: b.colors, boxes, stops: b.light.stops, sizes: z, lockRatio: lockW / S, logos: { full: logoFile('full', 'INK'), symbol: logoFile('symbol', 'INK'), wordmark: logoFile('wordmark', 'INK') }, handbook: md };
+const data = { name: b.name, slug, black, white, colors: b.colors, boxes, size: S, lockW, wordBox: W, clear, gradient: b.gradient, stops: b.light.stops, sizes: z, lockRatio: lockW / S, logos: { full: logoFile('full', 'INK'), symbol: logoFile('symbol', 'INK'), wordmark: logoFile('wordmark', 'INK') }, handbook: md };
 
 const html = `<!doctype html>
 <html lang="${b.lang}">
@@ -277,10 +276,10 @@ const html = `<!doctype html>
 </head>
 <body>
 <a class="skip" href="#logo">Skip to the guidelines</a>
-<header class="top"><div class="top-in">
+<header class="top" data-top><div class="top-in">
   <a class="home" href="#introduction" aria-label="${esc(b.name)}, back to the start">${mark()}</a>
   <div class="contact" data-contact>
-    <div class="contact-panel" id="contact" role="dialog" aria-label="Contact" inert>
+    <div class="contact-panel" id="contact" data-lenis-prevent role="dialog" aria-label="Contact" inert>
       <div class="contact-in">
         <section><h2>${esc(ct.designer.name)}</h2><p>${esc(ct.designer.role)}</p><ul>${ct.designer.links.map(([n, h, u]) => `<li>${ext(u, `<span>${n}</span><span>${h}</span>`)}</li>`).join('')}</ul></section>
         <section><h2>${esc(ct.company.name)}</h2><p>${esc(ct.company.note)}</p><dl>${ct.company.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>
@@ -307,8 +306,9 @@ ${chapters.map(([id, n, body]) => chapter(id, n, body)).join('\n')}
   <div class="dock-panel" id="chapters" inert><ul>${nav.map(([id, n]) => `<li><a href="#${id}">${esc(n)}</a></li>`).join('')}</ul></div>
   <div class="dock-bar"><button type="button" data-step="-1" aria-label="Previous chapter">${I.prev}</button><button type="button" class="dock-now" aria-expanded="false" aria-controls="chapters"><span>${esc(b.name)}</span><strong data-now>Introduction</strong></button><button type="button" data-step="1" aria-label="Next chapter">${I.next}</button></div>
 </nav>
-<div class="toast" role="status" aria-live="polite" data-toast></div>
+<div class="toast" data-toast><div class="toast-in"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M4.5 10.5l3.6 3.6 7.4-8"/></svg><span role="status" aria-live="polite"></span></div></div>
 <script type="application/json" id="brand">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script src="assets/js/vendor/lenis.min.js" defer></script>
 <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
