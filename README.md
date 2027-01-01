@@ -2,9 +2,9 @@
 
 An interactive brand book for Lunis, a marketing agency that reads where the market is going. It is a website you look at, try and copy from, not an editor.
 
-**Live:** https://denysovski.github.io/Lunis/
-**Empty template:** https://denysovski.github.io/Lunis/reusable-template/
-**Design in Figma:** [Lunis Brand Showcase](https://www.figma.com/design/VB2evPFxKcbVuH29aV6RNE/Lunis-Brand-Showcase--template-)
+- **Live:** https://denysovski.github.io/Lunis/
+- **Empty template:** https://denysovski.github.io/Lunis/reusable-template/
+- **Design in Figma:** [Lunis Brand Showcase](https://www.figma.com/design/VB2evPFxKcbVuH29aV6RNE/Lunis-Brand-Showcase--template-)
 
 Lunis is a concept project. The company, its people and its contact details are fictional.
 
